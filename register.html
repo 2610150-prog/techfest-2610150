@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TechFest 2026</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f5ff;
+            margin: 0;
+            color: #20243a;
+        }
+
+        .nav {
+            background-color: #25204f;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .form-box {
+            background-color: white;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            margin-top: 5px;
+            padding: 9px;
+            width: 95%;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin-top: 15px;
+            background-color: #25204f;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        fieldset {
+            margin-top: 18px;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+</div>
+
+<div class="form-box">
+
+    <h1>TechFest 2026 Registration</h1>
+
+    <p>Complete this form to register for our annual technology festival.</p>
+
+    <form id="registrationForm"
+          action="/submit"
+          method="post"
+          autocomplete="on">
+
+        <label for="fullname">Full Name:</label><br>
+        <input type="text" id="fullname" name="fullname"
+               placeholder="Enter your full name"
+               required minlength="3" maxlength="50">
+
+        <br>
+
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email"
+               placeholder="example@email.com" required>
+
+        <br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password"
+               minlength="8" required
+               placeholder="Minimum 8 characters">
+
+        <br>
+
+        <label for="phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone"
+               pattern="03[0-9]{2}-[0-9]{7}"
+               placeholder="0300-1234567" required>
+
+        <br>
+
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="age"
+               min="16" max="60" required>
+
+        <br>
+
+        <label for="visit">Date of Visit:</label><br>
+        <input type="date" id="visit" name="visit" required>
+
+        <fieldset>
+            <legend>Participant Category</legend>
+
+            <input type="radio" id="student" name="category"
+                   value="Student" required>
+            <label for="student">Student</label>
+
+            <br>
+
+            <input type="radio" id="visitor" name="category"
+                   value="Visitor">
+            <label for="visitor">Visitor</label>
+        </fieldset>
+
+        <label for="competition">Choose a Competition:</label><br>
+
+        <select id="competition" name="competition" required>
+            <option value="">Select a competition</option>
+            <option value="Programming">Programming Competition</option>
+            <option value="Robotics">Robotics Exhibition</option>
+            <option value="Cybersecurity">Cybersecurity Quiz</option>
+        </select>
+
+        <fieldset>
+            <legend>Select Workshops</legend>
+
+            <input type="checkbox" id="ai" name="workshops"
+                   value="Artificial Intelligence">
+            <label for="ai">Artificial Intelligence</label>
+
+            <br>
+
+            <input type="checkbox" id="web" name="workshops"
+                   value="Web Development">
+            <label for="web">Web Development</label>
+
+            <br>
+
+            <input type="checkbox" id="security" name="workshops"
+                   value="Cybersecurity">
+            <label for="security">Cybersecurity</label>
+        </fieldset>
+
+        <label for="comments">Additional Comments:</label><br>
+
+        <textarea id="comments" name="comments"
+                  rows="5"
+                  placeholder="Write your comments here"></textarea>
+
+        <br>
+
+        <!-- A real server must re-check submitted data because browser validation can be bypassed, and HTTPS protects data during transmission. -->
+
+        <button type="submit">Submit Registration</button>
+
+        <button type="reset">Reset Form</button>
+
+        <input type="submit"
+               value="Save Draft"
+               form="registrationForm"
+               formnovalidate>
+
+    </form>
+
+    <p><a href="index.html">Back to Home Page</a></p>
+
+</div>
+
+</body>
+</html>
